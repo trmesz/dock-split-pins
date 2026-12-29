@@ -1,16 +1,21 @@
 # Dock Split Pins
 
-Pin apps on **either side** of the Ubuntu Dock separator.
+Arrange **everything** on Ubuntu Dock by drag and drop.
 
-Ubuntu Dock keeps every pinned app before the separator. With this GNOME Shell
-extension, some can sit after it, next to the Trash:
+Ubuntu Dock keeps pinned apps before the separator and the Trash at the end.
+With this GNOME Shell extension, you choose the order:
 
-    [ Files ] [ Terminal ]  |  [ Settings ] [ Trash ]
+    [ Files ] [ Trash ]  |  [ Terminal ] [ Settings ]
 
-- Drag an icon across the separator to move it to the other side.
-- "Pin to Dash" on a running, unpinned app keeps it on the side where it is.
-- Pins remain ordinary GNOME favorites. Disable the extension and they all show
-  on the left again; nothing is lost.
+- Drag any icon anywhere, on either side of the separator, the Trash included.
+- Dragging a running, unpinned app pins it where you drop it.
+- "Pin to Dash" on a running app keeps it among the running apps.
+- Running apps that are not pinned stay grouped together.
+- Pins remain ordinary GNOME favorites. Disable the extension and the dock is
+  back to its usual order; nothing is lost.
+
+The "Show Apps" button is not part of this: Ubuntu Dock has its own setting for
+its position.
 
 ## Requirements
 
@@ -35,7 +40,7 @@ gnome-extensions enable dock-split-pins@trmesz.github.io
 gnome-extensions uninstall dock-split-pins@trmesz.github.io
 ```
 
-The list of right-hand pins is stored in `~/.config/dock-split-pins.json`.
+The icon order is stored in `~/.config/dock-split-pins.json`.
 
 ## How it works
 
