@@ -1,0 +1,8 @@
+{
+  "uuid": "dock-split-pins@trmesz.github.io",
+  "name": "Dock Split Pins",
+  "description": "Pin apps on either side of the Ubuntu Dock separator, by drag and drop.",
+  "shell-version": ["50"],
+  "version-name": "1.0",
+  "url": "https://github.com/trmesz/dock-split-pins"
+}
