@@ -46,3 +46,6 @@ Dock and GNOME Shell, a major update can break it.
 ## License
 
 Copyright (C) 2026 trmesz. GPL-2.0-or-later.
+
+Parts are adapted from GNOME Shell and Ubuntu Dock (Dash to Dock), under the
+same license.

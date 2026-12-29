@@ -6,9 +6,11 @@
 //
 // Pins stay ordinary GNOME favorites: we only remember which of them belong on
 // the right, so disabling the extension loses nothing.
+//
+// The separator and drag-and-drop handling are adapted from GNOME Shell's
+// dash.js and from Ubuntu Dock (Dash to Dock), both GPL-2.0-or-later.
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
-import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -89,9 +91,9 @@ export default class DockSplitPins extends Extension {
         const appSystem = Shell.AppSystem.get_default();
         for (const id of ids) {
             // Pinned while running: it was shown on the right, so keep it there.
-            const state = appSystem.lookup_app(id)?.state;
-            if (!this._known.has(id) && state !== undefined &&
-                state !== Shell.AppState.STOPPED)
+            const app = appSystem.lookup_app(id);
+            if (!this._known.has(id) && app &&
+                app.state !== Shell.AppState.STOPPED)
                 this._right.add(id);
         }
         for (const id of this._right) {
@@ -276,7 +278,6 @@ export default class DockSplitPins extends Extension {
         placeholder.show(fadeIn);
 
         dash._dragPlaceholder = placeholder;
-        dash._dragPlaceholderPos = index;
         dash._splitTarget = {right, before};
         return DND.DragMotionResult.MOVE_DROP;
     }
@@ -302,22 +303,16 @@ export default class DockSplitPins extends Extension {
         }
         ids.splice(index, 0, id);
 
-        const laters = global.compositor.get_laters();
-        laters.add(Meta.LaterType.BEFORE_REDRAW, () => {
-            if (!this._docks)
-                return GLib.SOURCE_REMOVE;
-            if (target.right)
-                this._right.add(id);
-            else
-                this._right.delete(id);
-            this._known = new Set(ids);
-            this._save();
-            global.settings.set_strv(KEY, ids);
-            // Changing side alone leaves the favorites list as it was.
-            for (const dock of this._docks.keys())
-                dock._queueRedisplay();
-            return GLib.SOURCE_REMOVE;
-        });
+        if (target.right)
+            this._right.add(id);
+        else
+            this._right.delete(id);
+        this._known = new Set(ids);
+        this._save();
+        global.settings.set_strv(KEY, ids);
+        // Changing side alone leaves the favorites list as it was.
+        for (const dock of this._docks.keys())
+            dock._queueRedisplay();
         return true;
     }
 }
